@@ -1,0 +1,622 @@
+{
+  "info": {
+    "name": "Fox Fuel API Tests",
+    "description": "Complete API test collection for Fox Fuel Fleet Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "vehicleId",
+      "value": ""
+    },
+    {
+      "key": "scanId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Authentication",
+      "item": [
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.token) {",
+                  "    pm.collectionVariables.set('token', jsonData.token);",
+                  "    console.log('Token saved!');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@foxfuel.com\",\n  \"password\": \"admin123\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Register New User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"newuser@foxfuel.com\",\n  \"password\": \"password123\",\n  \"name\": \"New User\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/register",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/logout",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "logout"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/me",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "me"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Vehicles",
+      "item": [
+        {
+          "name": "Get All Vehicles",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.vehicles && jsonData.vehicles.length > 0) {",
+                  "    pm.collectionVariables.set('vehicleId', jsonData.vehicles[0].id);",
+                  "    console.log('Vehicle ID saved: ' + jsonData.vehicles[0].id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles"]
+            }
+          }
+        },
+        {
+          "name": "Get Single Vehicle",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{{vehicleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles", "{{vehicleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Vehicle Health Score",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{{vehicleId}}/health-score",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles", "{{vehicleId}}", "health-score"]
+            }
+          }
+        },
+        {
+          "name": "Create Vehicle",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"number\": \"TEST001\",\n  \"type\": \"tractor\",\n  \"year\": 2023,\n  \"make\": \"Volvo\",\n  \"model\": \"VNL\",\n  \"vin\": \"1V1234567890ABCDE\",\n  \"mileage\": 50000,\n  \"healthScore\": 95\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles"]
+            }
+          }
+        },
+        {
+          "name": "Update Vehicle",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"healthScore\": 75,\n  \"mileage\": 490000\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{{vehicleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles", "{{vehicleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Vehicle",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/vehicles/{{vehicleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "vehicles", "{{vehicleId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Scans",
+      "item": [
+        {
+          "name": "Get All Scans",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.scans && jsonData.scans.length > 0) {",
+                  "    pm.collectionVariables.set('scanId', jsonData.scans[0].id);",
+                  "    console.log('Scan ID saved: ' + jsonData.scans[0].id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/scans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "scans"]
+            }
+          }
+        },
+        {
+          "name": "Get Scans for Vehicle",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/scans/vehicle/{{vehicleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "scans", "vehicle", "{{vehicleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Single Scan",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/scans/{{scanId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "scans", "{{scanId}}"]
+            }
+          }
+        },
+        {
+          "name": "Create Scan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "if (jsonData.id) {",
+                  "    pm.collectionVariables.set('scanId', jsonData.id);",
+                  "    console.log('New Scan ID saved: ' + jsonData.id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": \"{{vehicleId}}\",\n  \"scannerType\": \"OBD2\",\n  \"faultCodeCount\": 3,\n  \"uploadedBy\": \"admin@foxfuel.com\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/scans",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "scans"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Diagnostics",
+      "item": [
+        {
+          "name": "Get All Diagnostics",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/diagnostics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "diagnostics"]
+            }
+          }
+        },
+        {
+          "name": "Get Diagnostics by Severity",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/diagnostics?severity=high",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "diagnostics"],
+              "query": [
+                {
+                  "key": "severity",
+                  "value": "high"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Diagnostic",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"scanId\": \"{{scanId}}\",\n  \"faultCode\": \"P0087\",\n  \"severity\": \"high\",\n  \"probableIssue\": \"Fuel rail pressure too low\",\n  \"recommendedAction\": \"Check fuel filter and fuel pump\",\n  \"estimatedCost\": 450\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/diagnostics",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "diagnostics"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Repairs",
+      "item": [
+        {
+          "name": "Get All Repairs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/repairs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "repairs"]
+            }
+          }
+        },
+        {
+          "name": "Get Repairs by Status",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/repairs?status=pending",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "repairs"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Create Repair",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": \"{{vehicleId}}\",\n  \"repairType\": \"preventive\",\n  \"status\": \"pending\",\n  \"cost\": 500,\n  \"notes\": \"Scheduled fuel filter replacement\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/repairs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "repairs"]
+            }
+          }
+        },
+        {
+          "name": "Update Repair Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"completed\",\n  \"completedDate\": \"2025-12-21\",\n  \"downtimeHours\": 4.5\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/repairs/{{repairId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "repairs", "{{repairId}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Geotab",
+      "item": [
+        {
+          "name": "Get All Geotab Syncs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/geotab/syncs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "geotab", "syncs"]
+            }
+          }
+        },
+        {
+          "name": "Get Syncs for Vehicle",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/geotab/syncs/{{vehicleId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "geotab", "syncs", "{{vehicleId}}"]
+            }
+          }
+        },
+        {
+          "name": "Get Latest Syncs",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/geotab/latest",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "geotab", "latest"]
+            }
+          }
+        },
+        {
+          "name": "Create Geotab Sync",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{token}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vehicleId\": \"{{vehicleId}}\",\n  \"faultCount\": 2,\n  \"idleHours\": 5.5,\n  \"mpg\": 7.2,\n  \"gpsLocation\": \"40.7128,-74.0060\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/geotab/syncs",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "geotab", "syncs"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Analytics",
+      "item": [
+        {
+          "name": "Fleet Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/fleet-health",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "fleet-health"]
+            }
+          }
+        },
+        {
+          "name": "Maintenance Trends",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/maintenance-trends",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "maintenance-trends"]
+            }
+          }
+        },
+        {
+          "name": "Maintenance Trends (60 days)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/maintenance-trends?days=60",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "maintenance-trends"],
+              "query": [
+                {
+                  "key": "days",
+                  "value": "60"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Fault Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/fault-summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "fault-summary"]
+            }
+          }
+        },
+        {
+          "name": "Cost Summary",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/analytics/cost-summary",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "analytics", "cost-summary"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Health Check",
+      "item": [
+        {
+          "name": "Server Health",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

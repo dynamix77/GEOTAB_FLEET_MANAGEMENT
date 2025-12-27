@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh auth:*)",
+      "Bash(gh repo view:*)",
+      "Bash(gh repo create:*)",
+      "Bash(git remote set-url:*)",
+      "Bash(git add:*)",
+      "Bash(dir:*)",
+      "Bash(del /f /q \"\\\\?\\\\c:\\\\FoxFuel\\\\GEOTAB_FLEET_MANAGEMENT\\\\fox-fuel-app\\\\mobile\\\\nul\")",
+      "Bash(rm:*)"
+    ]
+  }
+}

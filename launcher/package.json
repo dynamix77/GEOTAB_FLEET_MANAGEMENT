@@ -1,0 +1,39 @@
+{
+  "name": "fox-fuel-launcher",
+  "version": "1.0.0",
+  "description": "Fox Fuel Fleet Management System Launcher",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win portable",
+    "build:exe": "electron-builder --win nsis"
+  },
+  "author": "Fox Fuel",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1"
+  },
+  "dependencies": {
+    "tree-kill": "^1.2.2"
+  },
+  "build": {
+    "appId": "com.foxfuel.launcher",
+    "productName": "Fox Fuel Manager",
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "FoxFuelManager.exe"
+    }
+  }
+}

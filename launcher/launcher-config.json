@@ -1,0 +1,123 @@
+{
+  "app": {
+    "name": "Fox Fuel Manager",
+    "version": "1.0.0",
+    "description": "Fox Fuel Fleet Management System Launcher"
+  },
+  "project": {
+    "root": "C:\\FoxFuel\\GEOTAB_FLEET_MANAGEMENT",
+    "name": "Fox Fuel Fleet Management"
+  },
+  "services": {
+    "backend": {
+      "name": "Backend API",
+      "description": "Node.js Express server for API endpoints",
+      "port": 3000,
+      "path": "fox-fuel-app/backend",
+      "command": "npm",
+      "args": ["start"],
+      "healthCheck": "http://localhost:3000/health",
+      "startupTimeout": 45000,
+      "required": true
+    },
+    "web": {
+      "name": "Web Dashboard",
+      "description": "React web application with Vite",
+      "port": 5173,
+      "path": "fox-fuel-app/web",
+      "command": "npm",
+      "args": ["run", "dev"],
+      "healthCheck": "http://localhost:5173",
+      "startupTimeout": 30000,
+      "required": true
+    },
+    "ml": {
+      "name": "ML Service",
+      "description": "Python Flask service for predictions",
+      "port": 5000,
+      "path": "fox-fuel-app/ml-service",
+      "command": "python",
+      "args": ["app.py"],
+      "healthCheck": "http://localhost:5000/health",
+      "startupTimeout": 20000,
+      "required": false
+    }
+  },
+  "ui": {
+    "messages": {
+      "welcome": "Ready to Launch",
+      "welcomeSubtitle": "Click the button below to start all services",
+      "starting": "Starting Services...",
+      "startingSubtitle": "This usually takes about 15-30 seconds",
+      "success": "All Systems Ready!",
+      "successSubtitle": "Your dashboard is opening in the browser..."
+    },
+    "colors": {
+      "primary": "#667eea",
+      "secondary": "#764ba2",
+      "success": "#2e7d32",
+      "error": "#c62828",
+      "warning": "#f9a825"
+    }
+  },
+  "errors": {
+    "PORT_IN_USE": {
+      "title": "Port Already In Use",
+      "message": "Port {PORT} is being used by another application.",
+      "solutions": [
+        "Close any other Fox Fuel windows",
+        "Close applications using this port",
+        "Wait 30 seconds",
+        "Click Try Again"
+      ]
+    },
+    "NODE_NOT_FOUND": {
+      "title": "Node.js Not Found",
+      "message": "Node.js is required to run Fox Fuel.",
+      "solutions": [
+        "Go to https://nodejs.org",
+        "Download the LTS version",
+        "Install with default settings",
+        "Restart this launcher"
+      ]
+    },
+    "PYTHON_NOT_FOUND": {
+      "title": "Python Not Found",
+      "message": "Python is required for the ML service.",
+      "solutions": [
+        "Go to https://python.org",
+        "Download Python 3.9 or newer",
+        "Install and CHECK 'Add Python to PATH'",
+        "Restart your computer"
+      ]
+    },
+    "PROJECT_NOT_FOUND": {
+      "title": "Project Not Found",
+      "message": "The Fox Fuel project folder could not be found.",
+      "solutions": [
+        "Check that C:\\FoxFuel\\GEOTAB_FLEET_MANAGEMENT exists",
+        "Make sure all project files are present",
+        "Reinstall the project if needed"
+      ]
+    },
+    "BACKEND_TIMEOUT": {
+      "title": "Backend Failed to Start",
+      "message": "The Backend API did not start in time.",
+      "solutions": [
+        "Check that Node.js is installed correctly",
+        "Run 'npm install' in backend folder",
+        "Try restarting your computer",
+        "Click Try Again"
+      ]
+    },
+    "WEB_TIMEOUT": {
+      "title": "Web Dashboard Failed",
+      "message": "The Web Dashboard did not start in time.",
+      "solutions": [
+        "Make sure npm packages are installed",
+        "Run 'npm install' in fox-fuel-app/web",
+        "Click Try Again"
+      ]
+    }
+  }
+}

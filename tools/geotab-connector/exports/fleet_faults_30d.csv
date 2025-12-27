@@ -1,0 +1,12 @@
+Device ID,Fault Count (30D),Top Fault Codes,Has Active Fault
+bB,330,Unknown,Yes
+b6,0,,No
+b7,0,,No
+b3,0,,No
+bA,0,,No
+b8,0,,No
+b2,0,,No
+b5,0,,No
+b9,1565,Unknown,Yes
+b11C,288,Unknown,Yes
+b4,2940,Unknown,Yes

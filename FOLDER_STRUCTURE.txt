@@ -1,0 +1,144 @@
+================================================================================
+                    FOX FUEL GEOTAB FLEET MANAGEMENT
+                         FOLDER STRUCTURE GUIDE
+================================================================================
+
+C:\FoxFuel\
+│
+├── GEOTAB_FLEET_MANAGEMENT/          <- THIS PROJECT (All Geotab files)
+│   │
+│   ├── fox-fuel-app/                  <- Main application folder
+│   │   │
+│   │   ├── backend/                   <- Node.js backend API (port 3000)
+│   │   │   ├── routes/                   API route handlers
+│   │   │   ├── models/                   Sequelize database models
+│   │   │   ├── services/                 Business logic services
+│   │   │   ├── middleware/               Auth, security, errors
+│   │   │   ├── jobs/                     Background jobs (Geotab sync)
+│   │   │   ├── utils/                    Utility functions
+│   │   │   ├── scripts/                  Analysis scripts
+│   │   │   ├── server.js                 Entry point
+│   │   │   ├── package.json              Dependencies
+│   │   │   └── .env                      Environment config
+│   │   │
+│   │   ├── web/                       <- React web dashboard (port 5173)
+│   │   │   ├── src/
+│   │   │   │   ├── components/           React components
+│   │   │   │   │   ├── pages/            Page components
+│   │   │   │   │   └── charts/           Chart components
+│   │   │   │   ├── hooks/                Custom React hooks
+│   │   │   │   ├── services/             API & utility services
+│   │   │   │   └── App.jsx               Main app component
+│   │   │   ├── public/                   Static assets
+│   │   │   ├── vite.config.js            Vite configuration
+│   │   │   ├── package.json              Dependencies
+│   │   │   └── .env                      Environment config
+│   │   │
+│   │   ├── mobile/                    <- React Native mobile app
+│   │   │   ├── src/
+│   │   │   │   ├── screens/              App screens
+│   │   │   │   ├── components/           UI components
+│   │   │   │   ├── services/             API, Bluetooth, storage
+│   │   │   │   ├── context/              Auth context
+│   │   │   │   └── utils/                Helpers
+│   │   │   ├── assets/                   Images, fonts
+│   │   │   ├── App.js                    Entry point
+│   │   │   ├── app.json                  Expo config
+│   │   │   └── package.json              Dependencies
+│   │   │
+│   │   └── ml-service/                <- Python ML service (port 5000)
+│   │       ├── models/                   ML model files
+│   │       ├── app.py                    Flask API
+│   │       ├── predictor.py              Prediction engine
+│   │       ├── ml_trainer.py             Model training
+│   │       └── requirements.txt          Python dependencies
+│   │
+│   ├── documentation/                 <- All project documentation
+│   │   │
+│   │   ├── api/                          API documentation
+│   │   │   ├── COMPLETE_SYSTEM_OVERVIEW.md
+│   │   │   ├── COMPLETE_DELIVERABLES_SUMMARY.md
+│   │   │   ├── TRUCK_DATABASE_INTEGRATION.md
+│   │   │   └── FAULT_REPORT_ANALYSIS.md
+│   │   │
+│   │   ├── user-guides/                  User documentation
+│   │   │   ├── 00_START_HERE.md
+│   │   │   ├── FOX_FUEL_COMPLETE_SCANNER_HARDWARE_GUIDE.md
+│   │   │   ├── OBD_SCANNER_BUYING_GUIDE.md
+│   │   │   ├── ANCEL_HD120_vs_BD310_COMPARISON.md
+│   │   │   ├── WEEKLY_FLEET_MONITORING_PROCESS.md
+│   │   │   ├── Fox_Fuel_Geotab_PQ_Build_Guide.md
+│   │   │   ├── Fox_Fuel_Geotab_PQ_M_Code_Reference.md
+│   │   │   └── Fox_Fuel_Geotab_PQ_Quick_Start_Checklist.md
+│   │   │
+│   │   ├── operations/                   Deployment & admin guides
+│   │   │   ├── SETUP_GUIDE.md
+│   │   │   ├── DEPLOYMENT_COMPLETE.md
+│   │   │   ├── FOX_FUEL_PROJECT_SETUP.md
+│   │   │   ├── FOX_FUEL_STANDALONE_APP_STRATEGY.md
+│   │   │   ├── FLEET_UPGRADE_INTEGRATION_GUIDE.md
+│   │   │   └── FLEET_UPGRADE_ROLLOVER_SYSTEM.md
+│   │   │
+│   │   └── COMPLETE_FOXFUEL_ROADMAP.md   Project roadmap
+│   │
+│   ├── tools/                         <- Utility scripts & tools
+│   │   │
+│   │   ├── geotab-connector/             Geotab data export
+│   │   │   ├── geotab-connector.js       Export script
+│   │   │   ├── run-connector.bat         Windows batch runner
+│   │   │   ├── geotab-connector.log      Log file
+│   │   │   └── exports/                  CSV export files
+│   │   │
+│   │   ├── database/                     Database utilities
+│   │   │   └── scripts/                  SQL scripts & migrations
+│   │   │
+│   │   └── test-data/                    Test & sample data
+│   │       ├── Fox_Fuel_API_Tests.postman_collection.json
+│   │       ├── FoxFuel_Geotab_Fleet_Baseline_PowerQuery.xlsx
+│   │       └── OBD_Fault_Code_Diagnostic_Tool.xlsx
+│   │
+│   ├── backups/                       <- Database backups (empty)
+│   │
+│   ├── logs/                          <- Application logs (empty)
+│   │
+│   ├── README.md                         Project overview
+│   ├── PROJECT_STATUS.md                 Current status
+│   ├── DEPLOYMENT_STATUS.md              Deployment info
+│   ├── FOLDER_STRUCTURE.txt              This file
+│   ├── .env.example                      Environment template
+│   └── .gitignore                        Git ignore rules
+│
+└── OTHER_PROJECTS/                    <- Non-Geotab projects
+    ├── IgniteKFactorAuditor/            K-factor analysis tool
+    ├── FleetData/                        Legacy fleet data
+    ├── claude-prompts/                   Claude Code prompts
+    └── README.md                         Other projects info
+
+================================================================================
+                              QUICK REFERENCE
+================================================================================
+
+TO START THE PROJECT:
+---------------------
+1. Backend:   cd GEOTAB_FLEET_MANAGEMENT/fox-fuel-app/backend && npm start
+2. Web:       cd GEOTAB_FLEET_MANAGEMENT/fox-fuel-app/web && npm run dev
+3. Mobile:    cd GEOTAB_FLEET_MANAGEMENT/fox-fuel-app/mobile && npx expo start
+4. ML:        cd GEOTAB_FLEET_MANAGEMENT/fox-fuel-app/ml-service && python app.py
+
+KEY FILES:
+----------
+- Main README:       GEOTAB_FLEET_MANAGEMENT/README.md
+- Project Status:    GEOTAB_FLEET_MANAGEMENT/PROJECT_STATUS.md
+- API Docs:          GEOTAB_FLEET_MANAGEMENT/documentation/api/
+- User Guides:       GEOTAB_FLEET_MANAGEMENT/documentation/user-guides/
+
+PORTS:
+------
+- Backend API:       http://localhost:3000
+- Web Dashboard:     http://localhost:5173
+- ML Service:        http://localhost:5000
+- PostgreSQL:        localhost:5432
+
+================================================================================
+                        Last Updated: December 22, 2025
+================================================================================

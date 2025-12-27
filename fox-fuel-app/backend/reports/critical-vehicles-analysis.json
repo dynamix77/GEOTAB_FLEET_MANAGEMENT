@@ -1,0 +1,87 @@
+{
+  "generated_at": "2025-12-21T18:58:46.669Z",
+  "vehicles": {
+    "117": {
+      "vehicle": {
+        "id": "e01cf173-14b7-497f-8c05-b304dbf10a79",
+        "number": "117",
+        "year": 2019,
+        "make": "Peterbilt",
+        "model": "348",
+        "type": "tank_truck",
+        "mileage": 125000,
+        "healthScore": 15
+      },
+      "analysis": {
+        "recommendation": "REPLACE",
+        "confidence": "high",
+        "reasoning": "Health score of 15/100 indicates severe mechanical issues.",
+        "estimated_vehicle_value": 111537,
+        "annual_repair_cost": 8000,
+        "replacement_cost": 180000,
+        "repair_to_value_ratio": "7%",
+        "five_year_repair_projection": 60000,
+        "five_year_downtime_cost": 8820000,
+        "break_even_months": 1
+      },
+      "risk_assessment": {
+        "breakdown_risk": "HIGH",
+        "safety_risk": "HIGH",
+        "compliance_risk": "LOW",
+        "financial_risk": "LOW"
+      },
+      "timeline": {
+        "immediate_action": "Begin replacement planning",
+        "thirty_day": "Obtain quotes from dealers",
+        "ninety_day": "Complete purchase and transition"
+      }
+    },
+    "1108": {
+      "vehicle": {
+        "id": "217cd49a-0257-40ed-a3fb-02ef0f4beb7d",
+        "number": "1108",
+        "year": 2007,
+        "make": "Freightliner",
+        "model": "M2 106",
+        "type": "tank_truck",
+        "mileage": 485000,
+        "healthScore": 30
+      },
+      "analysis": {
+        "recommendation": "REPLACE",
+        "confidence": "high",
+        "reasoning": "Health score of 30/100 indicates significant issues. Vehicle age (18 years) exceeds typical useful life for commercial trucks. Mileage (485,000) indicates extensive wear. Annual repair costs exceed 50% of vehicle value.",
+        "estimated_vehicle_value": 25942,
+        "annual_repair_cost": 14400,
+        "replacement_cost": 200000,
+        "repair_to_value_ratio": "56%",
+        "five_year_repair_projection": 108000,
+        "five_year_downtime_cost": 900000,
+        "break_even_months": 12
+      },
+      "risk_assessment": {
+        "breakdown_risk": "MEDIUM",
+        "safety_risk": "MEDIUM",
+        "compliance_risk": "HIGH",
+        "financial_risk": "HIGH"
+      },
+      "timeline": {
+        "immediate_action": "Begin replacement planning",
+        "thirty_day": "Obtain quotes from dealers",
+        "ninety_day": "Complete purchase and transition"
+      }
+    }
+  },
+  "summary": {
+    "total_replacement_cost": 380000,
+    "vehicles_needing_replacement": [
+      "117",
+      "1108"
+    ],
+    "priority_order": [
+      "1108",
+      "117"
+    ],
+    "recommended_timeline": "90-180 days"
+  }
+}
